@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For Manohar 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  overflow:hidden;
+  background:linear-gradient(to right,#ff9a9e,#fad0c4);
+  color:white;
+  text-align:center;
+}
+.page{
+  display:none;
+  height:100vh;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  animation:fade 1s;
+}
+.active{display:flex;}
+
+button{
+  padding:14px 28px;
+  margin-top:20px;
+  border:none;
+  border-radius:30px;
+  background:white;
+  color:#ff4d6d;
+  font-size:18px;
+  cursor:pointer;
+  transition:0.3s;
+}
+button:hover{
+  background:#ff4d6d;
+  color:white;
+}
+
+input{
+  padding:10px;
+  border-radius:20px;
+  border:none;
+  text-align:center;
+  font-size:16px;
+}
+
+@keyframes fade{
+  from{opacity:0;}
+  to{opacity:1;}
+}
+
+.glow{
+  animation:glow 1.5s infinite alternate;
+}
+@keyframes glow{
+  from{text-shadow:0 0 10px white;}
+  to{text-shadow:0 0 40px yellow;}
+}
+
+/* floating hearts */
+.heart{
+  position:absolute;
+  bottom:-50px;
+  animation:float 6s linear infinite;
+}
+@keyframes float{
+  0%{transform:translateY(0);}
+  100%{transform:translateY(-900px);}
+}
+
+/* flash effect */
+.flash{
+  position:fixed;
+  top:0;left:0;
+  width:100%;height:100%;
+  background:white;
+  opacity:0;
+  pointer-events:none;
+}
+
+.bigCount{
+  font-size:130px;
+  font-weight:bold;
+}
+</style>
+</head>
+<body>
+
+<audio id="music" loop>
+<source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3">
+</audio>
+
+<div class="flash" id="flash"></div>
+
+<!-- PAGE 1 -->
+<div class="page active" id="p1">
+<h1>Once Upon A Time... 💫</h1>
+<p>There was someone very special...</p>
+<button onclick="next('p1','p2','💗')">Let's Continue 💖</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="p2">
+<h1>Do You Know Who Makes Me Smile Everyday? 😊</h1>
+<button onclick="next('p2','p3','💞')">Click To Know 💕</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="p3">
+<h1>It's YOU Manohar 💖</h1>
+<div id="count" class="bigCount"></div>
+<button onclick="startCountdown()">Start Surprise ⏳</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="p4">
+<h1>Unlock My Heart 🔐</h1>
+<div style="font-size:80px;">🔒💖</div>
+<p>Enter Secret Key</p>
+<input type="password" id="keyInput" placeholder="Enter Key">
+<button onclick="checkKey()">Unlock 🔓</button>
+<p id="wrong" style="color:yellow;"></p>
+</div>
+
+<!-- PAGE 5 LETTER -->
+<div class="page" id="p5">
+<div style="font-size:100px;">💌</div>
+<button onclick="openLetter()">Open Letter 💖</button>
+</div>
+
+<!-- PAGE 6 FINAL -->
+<div class="page" id="p6">
+<h1 class="glow">I LOVE YOU MANOHAR 💖</h1>
+<p>You Are My Special Person ✨</p>
+<p>Will You Stay With Me Forever? 💕</p>
+<button onclick="yes()">YES 💖</button>
+<button onclick="no()">NO 😅</button>
+</div>
+
+<script>
+
+function next(current,nextPage,heartType){
+  document.getElementById(current).classList.remove("active");
+  document.getElementById(nextPage).classList.add("active");
+  document.getElementById("music").play();
+  createHearts(heartType);
+}
+
+function createHearts(type){
+  setInterval(()=>{
+    let heart=document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML=type;
+    heart.style.left=Math.random()*100+"%";
+    heart.style.fontSize=(Math.random()*30+20)+"px";
+    document.body.appendChild(heart);
+    setTimeout(()=>{heart.remove();},6000);
+  },800);
+}
+
+function startCountdown(){
+  let numbers=["3","2","1"];
+  let i=0;
+  let countDiv=document.getElementById("count");
+  let flash=document.getElementById("flash");
+
+  let interval=setInterval(()=>{
+    countDiv.innerHTML=numbers[i];
+    flash.style.opacity="0.9";
+    setTimeout(()=>{flash.style.opacity="0";},400);
+    i++;
+    if(i>=numbers.length){
+      clearInterval(interval);
+      setTimeout(()=>{next('p3','p4','💓');},800);
+    }
+  },1200);
+}
+
+function checkKey(){
+  let key=document.getElementById("keyInput").value;
+  if(key==="forever"){
+    next('p4','p5','💘');
+  }else{
+    document.getElementById("wrong").innerHTML="Wrong Key 😜 Try Again";
+  }
+}
+
+function openLetter(){
+  next('p5','p6','💖');
+}
+
+function yes(){
+  window.location.href="https://wa.me/919703503583?text=I said YES 💖 I will stay with you forever 😘";
+}
+
+function no(){
+  window.location.href="https://wa.me/919703503583?text=I said NO 😅 but still you are special";
+}
+
+</script>
+
+</body>
+</html>
+
+
+
